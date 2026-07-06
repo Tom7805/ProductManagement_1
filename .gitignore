@@ -1,0 +1,15 @@
+# Bỏ qua thư mục chứa mã máy (file .class)
+out/
+target/
+
+# Bỏ qua các file cấu hình cá nhân của IDE IntelliJ
+.idea/
+*.iml
+
+# Bỏ qua các file dữ liệu Database cục bộ (Tránh lộ doanh thu/thông tin)
+*.dat
+*.log
+
+# Bỏ qua file hệ thống của máy tính (nếu dùng Mac/Windows)
+.DS_Store
+Thumbs.db

@@ -1,5 +1,7 @@
 package com.productmanagement.repository;
+
 import java.util.List;
+import java.util.Map; // Nhớ có thư viện này
 
 public interface IRepository<T> {
     void add(String id, T item);
@@ -7,9 +9,17 @@ public interface IRepository<T> {
     void delete(String id);
     T findById(String id);
     List<T> findAll();
+
+    //hàm này để các tầng khác được phép gọi
+    Map<String, T> getDataStore();
+    void setDataStore(Map<String, T> dataStore);
 }
 
-
+/**
+ * Generic Type Pramater(Tham số kiểu dữ liệu tổng quát) <T>
+ * có nghĩa interface này chưa biết sẽ quản lý kiểu lệu gì. Khi sử dụng
+ * thì người dùng sẽ tự chỉ định
+ */
 
 
 
