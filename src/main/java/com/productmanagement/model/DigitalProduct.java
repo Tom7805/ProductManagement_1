@@ -1,9 +1,11 @@
 package com.productmanagement.model;
 
-import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-public class DigitalProduct extends Product implements IDiscountable, Serializable {
+
+public class DigitalProduct extends Product implements IDiscountable {
+    private static final long serialVersionUID = 1L;
+
     private LocalDate expiryDate;
 
     public DigitalProduct(String id, String name, double basePrice, LocalDate expiryDate) {
@@ -11,31 +13,23 @@ public class DigitalProduct extends Product implements IDiscountable, Serializab
         this.expiryDate = expiryDate;
     }
 
-    public LocalDate getExpiryDate(){
-        return expiryDate;
-    }
+    public LocalDate getExpiryDate() { return expiryDate; }
+    public void setExpiryDate(LocalDate expiryDate) { this.expiryDate = expiryDate; }
 
-    //Thực hiện lời cam kết với Interface
     @Override
-    public double calculateDiscount(){
-        //Nếu sản phẩm còn dưới 3 ngày là hết hạn, giảm giá 30%
-        long daysBetween = ChronoUnit.DAYS.between(LocalDate.now(), expiryDate);
-        if(daysBetween >= 0 && daysBetween <= 3){
-            return basePrice * 0.3;
+    public double calculateDiscount() {
+        long daysLeft = ChronoUnit.DAYS.between(LocalDate.now(), expiryDate);
+        if (daysLeft >= 0 && daysLeft <= 7) {
+            return getBasePrice() * 0.3;
         }
         return 0;
     }
-    //Trả nợ cho hàm trừu tượng (Abstract) - tính đa hình
-    @Override
-    public double getFinalPrice(){
-        //Sản phẩm này không tính thuế VAT, chỉ áp dụng mã giảm giá
-        return basePrice - calculateDiscount();
-    }
-    @Override
-    public String toString(){
-        return super.toString() + " | Hạn bản quyền: " + expiryDate + " | Giá bán: " + getFinalPrice();
-    }
 
+    @Override
+    public void displayInfo() {
+        System.out.printf("ID: %-8s | Tên: %-20s | Giá gốc: %,.0f | HSD: %s (Số)\n",
+                getId(), getName(), getBasePrice(), expiryDate.toString());
+    }
 }
 /**
  * java.time.temporal.ChronoUnit; dùng để "gọi" một bộ công cụ chuyên đo lường khoảng cách thời gian của Java vào file code

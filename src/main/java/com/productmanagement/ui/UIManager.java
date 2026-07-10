@@ -4,122 +4,199 @@ import com.productmanagement.exception.BaseManagementException;
 import com.productmanagement.model.DigitalProduct;
 import com.productmanagement.model.PhysicalProduct;
 import com.productmanagement.model.Order;
-import com.productmanagement.service.IOrderService;
-import com.productmanagement.service.IProductService;
+import com.productmanagement.service.IStoreService;
 
 import java.time.LocalDate;
 import java.util.Scanner;
 
 public class UIManager {
-    private IProductService productService;
-    private IOrderService orderService;
+    private IStoreService storeService;
     private Scanner scanner;
 
-    // Tiêm (Inject) các Service vào UI
-    public UIManager(IProductService productService, IOrderService orderService) {
-        this.productService = productService;
-        this.orderService = orderService;
+    public UIManager(IStoreService storeService) {
+        this.storeService = storeService;
         this.scanner = new Scanner(System.in);
     }
 
     public void start() {
         while (true) {
-            System.out.println("\n========= HỆ THỐNG QUẢN LÝ SẢN PHẨM =========");
-            System.out.println("1. Thêm sản phẩm vật lý (Tai nghe, Laptop...)");
-            System.out.println("2. Thêm sản phẩm số (Bản quyền, Khóa học...)");
-            System.out.println("3. Bán hàng (Tạo hóa đơn mới)");
-            System.out.println("4. Xem danh sách hàng giảm giá (Cận hạn)");
-            System.out.println("5. Xem lịch sử giao dịch");
-            System.out.println("0. Thoát chương trình");
-            System.out.print("Chọn chức năng (0-5): ");
+            System.out.println("\n========= HỆ THỐNG QUẢN LÝ SIÊU THỊ =========");
+            System.out.println("1. Quản lý Sản phẩm (Thêm / Sửa / Xóa)");
+            System.out.println("2. Tìm kiếm Sản phẩm");
+            System.out.println("3. Quản lý Hiển thị kho hàng");
+            System.out.println("4. Bán hàng (Tạo hóa đơn)");
+            System.out.println("5. Lịch sử Giao dịch");
+            System.out.println("0. Lưu dữ liệu & Thoát");
+
+            int choice = inputInt("Chọn chức năng (0-5): ");
 
             try {
-                // Dùng Integer.parseInt(nextLine()) để xử lý triệt để lỗi trôi dòng của Scanner
-                int choice = Integer.parseInt(scanner.nextLine());
-
                 switch (choice) {
-                    case 1:
-                        addPhysicalProduct();
-                        break;
-                    case 2:
-                        addDigitalProduct();
-                        break;
-                    case 3:
-                        processCheckout();
-                        break;
-                    case 4:
-                        productService.displayDiscountedProducts();
-                        break;
-                    case 5:
-                        orderService.displayOrderHistory();
-                        break;
+                    case 1: manageProductsMenu(); break;
+                    case 2: searchProduct(); break;
+                    case 3: displayProductsMenu(); break;
+                    case 4: processCheckout(); break;
+                    case 5: storeService.displayOrderHistory(); break;
                     case 0:
-                        System.out.println("Đang thoát hệ thống. Dữ liệu đã được lưu an toàn. Tạm biệt!");
+                        storeService.saveSystemData();
+                        System.out.println("Đã lưu toàn bộ dữ liệu. Tạm biệt!");
                         return;
-                    default:
-                        System.err.println("[LỖI] Vui lòng chọn số từ 0 đến 5!");
+                    default: System.err.println("Vui lòng chọn từ 0 đến 5!");
                 }
-            } catch (NumberFormatException e) {
-                System.err.println("[LỖI] Bạn phải nhập vào một số nguyên hợp lệ!");
-            } catch (BaseManagementException e) {
-                // Hứng toàn bộ lỗi nghiệp vụ (Trùng ID, Giá âm, Hết hàng...) và in chữ ĐỎ (System.err)
-                System.err.println(e.getMessage());
             } catch (Exception e) {
-                System.err.println("[LỖI HỆ THỐNG KHÔNG XÁC ĐỊNH] " + e.getMessage());
+                System.err.println("Lỗi hệ thống: " + e.getMessage());
+            }
+        }
+    }
+
+    private void manageProductsMenu() {
+        while (true) {
+            System.out.println("\n--- THAO TÁC SẢN PHẨM ---");
+            System.out.println("1. Thêm Sản phẩm Vật lý");
+            System.out.println("2. Thêm Sản phẩm Số");
+            System.out.println("3. Cập nhật giá Sản phẩm");
+            System.out.println("4. Xóa Sản phẩm");
+            System.out.println("0. Quay lại");
+
+            int choice = inputInt("Chọn (0-4): ");
+            try {
+                switch (choice) {
+                    case 1: addPhysicalProduct(); break;
+                    case 2: addDigitalProduct(); break;
+                    case 3: updateProduct(); break;
+                    case 4: deleteProduct(); break;
+                    case 0: return;
+                    default: System.err.println("Sai lựa chọn!");
+                }
+            } catch (BaseManagementException e) {
+                System.err.println(e.getMessage());
+            }
+        }
+    }
+
+    private void displayProductsMenu() {
+        while (true) {
+            System.out.println("\n--- TÙY CHỌN HIỂN THỊ ---");
+            System.out.println("1. Tất cả sản phẩm");
+            System.out.println("2. Sản phẩm Vật lý");
+            System.out.println("3. Sản phẩm Số");
+            System.out.println("4. Hàng cận hạn (Giảm giá)");
+            System.out.println("0. Quay lại");
+
+            int choice = inputInt("Chọn (0-4): ");
+            switch (choice) {
+                case 1: storeService.displayAllProducts(); break;
+                case 2: storeService.displayPhysicalProducts(); break;
+                case 3: storeService.displayDigitalProducts(); break;
+                case 4: storeService.displayDiscountedProducts(); break;
+                case 0: return;
+                default: System.err.println("Sai lựa chọn!");
             }
         }
     }
 
     private void addPhysicalProduct() throws BaseManagementException {
-        System.out.print("Nhập ID Sản phẩm: ");
-        String id = scanner.nextLine();
-        System.out.print("Nhập Tên: ");
-        String name = scanner.nextLine();
-        System.out.print("Nhập Giá gốc: ");
-        double price = Double.parseDouble(scanner.nextLine());
-        System.out.print("Nhập Số tháng bảo hành: ");
-        int warranty = Integer.parseInt(scanner.nextLine());
-
-        PhysicalProduct p = new PhysicalProduct(id, name, price, warranty);
-        productService.addNewProduct(p);
-        System.out.println("-> Đã thêm Sản phẩm vật lý thành công!");
+        String id = getValidNewId();
+        String name = inputString("Nhập Tên sản phẩm: ");
+        double price = inputDouble("Nhập Giá gốc: ");
+        int warranty = inputInt("Nhập Số tháng bảo hành: ");
+        storeService.addNewProduct(new PhysicalProduct(id, name, price, warranty));
+        System.out.println("-> Thêm thành công!");
     }
 
     private void addDigitalProduct() throws BaseManagementException {
-        System.out.print("Nhập ID Sản phẩm: ");
-        String id = scanner.nextLine();
-        System.out.print("Nhập Tên: ");
-        String name = scanner.nextLine();
-        System.out.print("Nhập Giá gốc: ");
-        double price = Double.parseDouble(scanner.nextLine());
-        System.out.print("Nhập số ngày nữa sẽ hết hạn (VD: 2): ");
-        int daysToExpire = Integer.parseInt(scanner.nextLine());
-
-        DigitalProduct d = new DigitalProduct(id, name, price, LocalDate.now().plusDays(daysToExpire));
-        productService.addNewProduct(d);
-        System.out.println("-> Đã thêm Sản phẩm số thành công!");
+        String id = getValidNewId();
+        String name = inputString("Nhập Tên sản phẩm: ");
+        double price = inputDouble("Nhập Giá gốc: ");
+        int days = inputInt("Số ngày hết hạn: ");
+        storeService.addNewProduct(new DigitalProduct(id, name, price, LocalDate.now().plusDays(days)));
+        System.out.println("-> Thêm thành công!");
     }
 
-    private void processCheckout() throws BaseManagementException {
-        System.out.print("Nhập Mã Hóa Đơn mới (VD: HD01): ");
-        String orderId = scanner.nextLine();
-        Order order = orderService.createNewOrder(orderId);
+    private void updateProduct() throws BaseManagementException {
+        String id = inputString("Nhập ID sản phẩm cần sửa: ");
+        double newPrice = inputDouble("Nhập Giá mới: ");
+        storeService.updateProductPrice(id, newPrice);
+        System.out.println("-> Cập nhật giá thành công!");
+    }
 
-        while (true) {
-            System.out.print("Nhập ID Sản phẩm khách mua (Hoặc gõ 'DONE' để thanh toán): ");
-            String productId = scanner.nextLine();
+    private void deleteProduct() throws BaseManagementException {
+        String id = inputString("Nhập ID sản phẩm cần xóa: ");
+        storeService.deleteProduct(id);
+        System.out.println("-> Đã xóa sản phẩm khỏi kho!");
+    }
 
-            if (productId.equalsIgnoreCase("DONE")) {
-                break;
+    private void searchProduct() {
+        String keyword = inputString("Nhập Tên sản phẩm cần tìm: ");
+        storeService.searchProductByName(keyword);
+    }
+
+    private void processCheckout() {
+        System.out.println("\n--- TẠO HÓA ĐƠN ---");
+        String orderId = inputString("Nhập Mã Hóa Đơn: ");
+        try {
+            Order order = storeService.createNewOrder(orderId);
+            while (true) {
+                String pId = inputString("Nhập ID Sản phẩm (Gõ 'DONE' để chốt): ");
+                if (pId.equalsIgnoreCase("DONE")) break;
+                int qty = inputInt("Số lượng: ");
+                try {
+                    storeService.addItemToOrder(order, pId, qty);
+                    System.out.println("-> Đã thêm vào giỏ.");
+                } catch (BaseManagementException e) {
+                    System.err.println(e.getMessage());
+                }
             }
-
-            System.out.print("Nhập số lượng: ");
-            int qty = Integer.parseInt(scanner.nextLine());
-
-            orderService.addItemToOrder(order, productId, qty);
+            storeService.checkoutOrder(order);
+        } catch (BaseManagementException e) {
+            System.err.println(e.getMessage());
         }
+    }
 
-        // Gọi hàm thanh toán và lưu file
-        orderService.checkoutOrder(order);
+    private String getValidNewId() {
+        while (true) {
+            String id = inputString("Nhập ID Sản phẩm: ");
+            try {
+                storeService.getProductById(id);
+                System.err.println("Lỗi: Mã sản phẩm đã tồn tại!");
+            } catch (BaseManagementException e) {
+                return id;
+            }
+        }
+    }
+
+    private String inputString(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String val = scanner.nextLine().trim();
+            if (!val.isEmpty()) return val;
+            System.err.println("Không được để trống!");
+        }
+    }
+
+    private double inputDouble(String prompt) {
+        while (true) {
+            try {
+                System.out.print(prompt);
+                double val = Double.parseDouble(scanner.nextLine());
+                if (val >= 0) return val;
+                System.err.println("Giá trị không được âm!");
+            } catch (Exception e) {
+                System.err.println("Chỉ được nhập số!");
+            }
+        }
+    }
+
+    private int inputInt(String prompt) {
+        while (true) {
+            try {
+                System.out.print(prompt);
+                int val = Integer.parseInt(scanner.nextLine());
+                if (val >= 0) return val;
+                System.err.println("Không được âm!");
+            } catch (Exception e) {
+                System.err.println("Chỉ được nhập số nguyên!");
+            }
+        }
     }
 }

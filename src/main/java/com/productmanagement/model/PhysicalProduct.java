@@ -1,7 +1,8 @@
 package com.productmanagement.model;
 
-import java.io.Serializable;
-public class PhysicalProduct extends Product implements Serializable{
+public class PhysicalProduct extends Product {
+    private static final long serialVersionUID = 1L;
+
     private int warrantyMonths;
 
     public PhysicalProduct(String id, String name, double basePrice, int warrantyMonths) {
@@ -9,19 +10,12 @@ public class PhysicalProduct extends Product implements Serializable{
         this.warrantyMonths = warrantyMonths;
     }
 
-    public int getWarrantyMoths(){
-        return warrantyMonths;
-    }
-
-    //Trả nợ cho hàm trừu tượng-tính đa hình xuất hiện(mỗi lớp có cách tính giá cuối riêng)
-    @Override
-    public double getFinalPrice(){
-        //Thuế VAT cố định là 10% trên giá gốc của sản phẩm
-        return basePrice + (basePrice * 0.1);
-    }
+    public int getWarrantyMonths() { return warrantyMonths; }
+    public void setWarrantyMonths(int warrantyMonths) { this.warrantyMonths = warrantyMonths; }
 
     @Override
-    public String toString(){
-        return super.toString() + " | Bảo hành: " + warrantyMonths + " tháng | Giá bán (+10% VAT): "+getFinalPrice();
+    public void displayInfo() {
+        System.out.printf("ID: %-8s | Tên: %-20s | Giá gốc: %,.0f | Bảo hành: %d tháng (Vật lý)\n",
+                getId(), getName(), getBasePrice(), warrantyMonths);
     }
 }

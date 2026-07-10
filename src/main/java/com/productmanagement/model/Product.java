@@ -2,11 +2,12 @@ package com.productmanagement.model;
 
 import java.io.Serializable;
 
-public abstract class Product implements Serializable {
-    protected String id;
-    protected String name;
-    protected double basePrice;
+public class Product implements Serializable {
+    private static final long serialVersionUID = 1L;
 
+    private String id;
+    private String name;
+    private double basePrice;
 
     public Product(String id, String name, double basePrice) {
         this.id = id;
@@ -14,28 +15,19 @@ public abstract class Product implements Serializable {
         this.basePrice = basePrice;
     }
 
-    public String getId() {
-        return id;
-    }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
 
-    public double getBasePrice() {
-        return basePrice;
-    }
+    public double getBasePrice() { return basePrice; }
+    public void setBasePrice(double basePrice) { this.basePrice = basePrice; }
 
-    //Các lớp con muốn tính giá bán cuối cùng bắt buộc phải ghi đè phương thức trừu tượng để tính giá bán cuối cùng
-    public abstract double getFinalPrice();
-
-    @Override
-    public String toString() {
-        return "ID: " + id + " | Tên: " + name + " | Giá gốc: " + basePrice;
+    public void displayInfo() {
+        System.out.printf("ID: %-8s | Tên: %-20s | Giá gốc: %,.0f\n", id, name, basePrice);
     }
 }
-
-
 /**
  * import java.io.Serializable: dùng để gọi một interface có tên là Serializable(cho phép đối tượng(Product) có thể thực hiện quá trình tuần tự hóa
  * thao tác Serialization là việc chuyển dữ liệu thành mã nhị phân xuống cất giữ trong file

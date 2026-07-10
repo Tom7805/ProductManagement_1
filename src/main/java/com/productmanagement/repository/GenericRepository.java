@@ -1,71 +1,53 @@
 package com.productmanagement.repository;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 public class GenericRepository<T> implements IRepository<T> {
-
-    //Tạo một bảng (Map) có tên là dataStore
-    //DÙng LinkedHashMap để các sản phẩm thêm trước đứng trước, thêm sau sẽ ở sau(có thể lưu nhiều đối tượng)
-    //String là kiểu dữ liệu của Key
-    //T là kiểu dữ liệu của Value
-    //Map là một interface, nó định nghĩa rằng bất kỳ class nào triển khai nó đều phải có các phương thức như: V put(K key, V value);, V get(Object key);, V remove(Object key);
-    //LinkedHashMap là class implements interface Map(biến dataStore có kiểu Map, nhưng đôi tượng thật bên trong là LinkedHashMap)
-    /**
-     *dataStore
-     *      │
-     *      ▼
-     * Map<String, T>
-     *      │
-     *      ▼
-     * ┌───────────────────────────────┐
-     * │ LinkedHashMap<String, T>      │
-     * │                               │
-     * │ "P01" → Product(...)          │
-     * │ "P02" → Product(...)          │
-     * │ "P03" → Product(...)          │
-     * └───────────────────────────────┘
-     */
-    private Map<String, T> dataStore = new LinkedHashMap<String, T>(); //Interface   biến = Đối tượng cụ thể;
+    private Map<String, T> dataStore = new LinkedHashMap<>();
 
     @Override
-    public void add(String id, T item){
-        dataStore.put(id, item);//lưu dòng dữ liệu mới vào bảng dataStore với khóa chính là ID
-    }
+    public void add(String id, T item) { dataStore.put(id, item); }
 
     @Override
-    public void update(String id, T item){//tham số
-        dataStore.put(id, item);//đối số (ví dụ như "P01", p1) - ghi đè dữ liệu mới vào khóa chính ID cũ
-    }
+    public T findById(String id) { return dataStore.get(id); }
 
     @Override
-    public void delete(String id){
-        dataStore.remove(id);//Xóa dòng dữ liệu dựa trên khóa(khóa chính)
-    }
+    public List<T> findAll() { return new ArrayList<>(dataStore.values()); }
 
     @Override
-    public T findById(String id){
-        return dataStore.get(id);//trả về id trong Map thông qua khóa chính
-    }
+    public void delete(String id) { dataStore.remove(id); }
+
     @Override
-    public List<T> findAll(){
-        //Lấy toàn bộ trường Value từ bảng dataStore 'ném' vào một danh sách dạng mảng
-        return new ArrayList<T>(dataStore.values());
-    }
+    public Map<String, T> getDataStore() { return dataStore; }
 
-    //Các hàm hỗ trợ cho việc đọc/ghi file
-    public Map<String, T> getDataStore(){
-        return dataStore;
-    }
-    public void setDataStore(Map<String, T> dataStore){
-        this.dataStore = dataStore;
-    }
-
+    @Override
+    public void setDataStore(Map<String, T> data) { if (data != null) this.dataStore = data; }
 }
 
-
-
+//Tạo một bảng (Map) có tên là dataStore
+//Dùng LinkedHashMap để các sản phẩm thêm trước đứng trước, thêm sau sẽ ở sau(có thể lưu nhiều đối tượng)
+//String là kiểu dữ liệu của Key
+//T là kiểu dữ liệu của Value
+//Map là một interface, nó định nghĩa rằng bất kỳ class nào triển khai nó đều phải có các phương thức như: V put(K key, V value);, V get(Object key);, V remove(Object key);
+//LinkedHashMap là class implements interface Map(biến dataStore có kiểu Map, nhưng đôi tượng thật bên trong là LinkedHashMap)
+/**
+ *dataStore
+ *      │
+ *      ▼
+ * Map<String, T>
+ *      │
+ *      ▼
+ * ┌───────────────────────────────┐
+ * │ LinkedHashMap<String, T>      │
+ * │                               │
+ * │ "P01" → Product(...)          │
+ * │ "P02" → Product(...)          │
+ * │ "P03" → Product(...)          │
+ * └───────────────────────────────┘
+ */
 
 /**
  * Nếu T là Product thì Map<String, Product> tức "P01"-------->Product

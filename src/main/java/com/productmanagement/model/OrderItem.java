@@ -1,26 +1,23 @@
 package com.productmanagement.model;
 
 import java.io.Serializable;
-public class OrderItem implements Serializable{
+
+public class OrderItem implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private Product product;
     private int quantity;
 
-    public OrderItem(Product product, int quantity){
+    public OrderItem(Product product, int quantity) {
         this.product = product;
         this.quantity = quantity;
     }
 
-    public Product getProduct(){
-        return product;
-    }
-    public int getQuantity(){
-        return quantity;
-    }
+    public Product getProduct() { return product; }
+    public void setProduct(Product product) { this.product = product; }
 
-    public double getTotalPrice(){
-        //Tổng tiền = Số lượng * Giá của từng sản phẩm
-        return product.getFinalPrice() * quantity;
-    }
+    public int getQuantity() { return quantity; }
+    public void setQuantity(int quantity) { this.quantity = quantity; }
 }
 /**
  * Quản lý từng mục(từng sản phẩm) trong giỏ hàng để phục vụ việc tính toán tổng tiền dựa trên tính đa hình (Polymorphism)
