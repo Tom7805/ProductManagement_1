@@ -30,6 +30,7 @@ public class StoreServiceImpl implements IStoreService {
             throw new BaseManagementException("Lỗi: Mã sản phẩm đã tồn tại!");
         }
         productRepository.add(product.getId(), product);
+        saveSystemData();
     }
 
     @Override
@@ -38,6 +39,7 @@ public class StoreServiceImpl implements IStoreService {
             throw new BaseManagementException("Lỗi: Không tìm thấy sản phẩm để xóa!");
         }
         productRepository.delete(id);
+        saveSystemData();
     }
 
     @Override
@@ -52,6 +54,7 @@ public class StoreServiceImpl implements IStoreService {
         p.setBasePrice(newPrice);
         // Ghi đè sản phẩm mới vào Map
         productRepository.add(id, p);
+        saveSystemData();
     }
 
     @Override
