@@ -19,6 +19,15 @@ public class OrderItem implements Serializable {
     public int getQuantity() { return quantity; }
     public void setQuantity(int quantity) { this.quantity = quantity; }
 }
+
+
+
+
+
+
+
+
+
 /**
  * Quản lý từng mục(từng sản phẩm) trong giỏ hàng để phục vụ việc tính toán tổng tiền dựa trên tính đa hình (Polymorphism)
  * private Product product; : là một thuộc tính(tức một sản phẩm cụ thể) có kiểu dữ lệu chính là lớp cha Product luôn

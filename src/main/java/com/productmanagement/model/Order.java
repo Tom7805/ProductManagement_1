@@ -52,6 +52,13 @@ public class Order implements Serializable {
         System.out.println("=================================\n");
     }
 }
+
+
+
+
+
+
+
 //Đại diện hóa đơn bán hàng tổng thể
 //LocalDateTime là một Class thuộc bộ thư viện thời gian hiện đại (java.time) tích hợp Local Date và Local Time
 //private List<OrderItem> items; : kết hợp giữa collection và generics(định kiểu tổng quát)

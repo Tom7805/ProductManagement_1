@@ -31,6 +31,16 @@ public class DigitalProduct extends Product implements IDiscountable {
                 getId(), getName(), getBasePrice(), expiryDate.toString());
     }
 }
+
+
+
+
+
+
+
+
+
+
 /**
  * java.time.temporal.ChronoUnit; dùng để "gọi" một bộ công cụ chuyên đo lường khoảng cách thời gian của Java vào file code
  * ChronoUnit dịch nôm na là "Đơn vị thời gian".dòng lệnh này đóng vai trò cực kỳ quan trọng để giải quyết yêu cầu: "Nếu sản phẩm còn dưới 3 ngày là hết hạn thì giảm giá 30%"

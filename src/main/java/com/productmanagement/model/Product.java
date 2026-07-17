@@ -28,6 +28,20 @@ public class Product implements Serializable {
         System.out.printf("ID: %-8s | Tên: %-20s | Giá gốc: %,.0f\n", id, name, basePrice);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /**
  * import java.io.Serializable: dùng để gọi một interface có tên là Serializable(cho phép đối tượng(Product) có thể thực hiện quá trình tuần tự hóa
  * thao tác Serialization là việc chuyển dữ liệu thành mã nhị phân xuống cất giữ trong file
